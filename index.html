@@ -3,56 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I am Sorry Meri Jaan ❤️</title>
+    <title>Sorry Na Meri Jaan ❤️</title>
     <style>
         body {
-            background-color: #ffe6e6;
+            background-color: #ffe6f2;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             text-align: center;
-            padding: 30px 15px;
+            padding: 20px;
+            overflow-x: hidden;
         }
         .card {
             background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             display: inline-block;
-            max-width: 350px;
+            max-width: 380px;
+            margin-top: 20px;
         }
-        h1 { color: #ff4d4d; font-size: 26px; }
-        p { color: #555; font-size: 16px; line-height: 1.6; }
-        .heart {
-            font-size: 60px;
-            color: #ff4d4d;
-            animation: beat 0.6s infinite alternate;
+        h1 { color: #ff4d94; font-size: 24px; margin-bottom: 10px; }
+        p { color: #444; font-size: 16px; line-height: 1.5; font-weight: 500; }
+        .gif-container img {
+            width: 180px;
+            height: auto;
+            border-radius: 15px;
         }
-        @keyframes beat {
-            to { transform: scale(1.2); }
+        .btn-container {
+            margin-top: 25px;
+            position: relative;
+            height: 50px;
         }
         .btn {
-            background-color: #ff4d4d;
-            color: white;
-            border: none;
-            padding: 12px 25px;
+            padding: 12px 30px;
             font-size: 16px;
+            font-weight: bold;
             border-radius: 25px;
+            border: none;
             cursor: pointer;
-            margin-top: 20px;
-            transition: 0.3s;
-            width: 100%;
+            transition: 0.2s;
         }
-        .btn:hover { background-color: #e60000; }
+        #yesBtn {
+            background-color: #ff4d94;
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 77, 148, 0.4);
+        }
+        #noBtn {
+            background-color: #888;
+            color: white;
+            position: absolute;
+            margin-left: 20px;
+        }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <div class="heart">❤️</div>
-        <h1>I am So Sorry! 🥺</h1>
-        <p>Meri pyari wifey, please ab gussa thuk do... Aapki smile hi meri sabse badi khushi hai. Mujhse galti ho gayi, par aapko toh pata hai na main aapse kitna pyaar karti hoon!</p>
-        <p>Aapki khushi ke liye main sab kuch karne ko tyaar hoon. Please maan jao na? 💕</p>
-        <button class="btn" onclick="alert('Yayyy! I Love You Too! ❤️ Mera gussa khatam!')">Forgive Me? 😘</button>
+        <!-- Dudu Bubu Cute Sorry GIF -->
+        <div class="gif-container">
+            <img src="https://media.tenor.com/79_nSg2_E6AAAAAM/bubu-dudu-bubu.gif" alt="Bubu Dudu Sorry">
+        </div>
+        
+        <h1>Maaf Kar Do Na Jaan! 🥺</h1>
+        <p>Meri pyari wifey, apni is cute biwi ka gussa dekh kar aapke is husband ka dil baitha ja raha hai. Mujhse galti ho gayi jaan, par aap toh janti ho na ki main aapse kitna zyada pyaar karta hoon! ❤️</p>
+        <p>Aapki khushi ke liye main khud ko fit bhi kar raha hoon aur career banane ke liye coding bhi seekh raha hoon. Ab gussa thuk do aur apne is husband ko maaf kar do... Please? 💕</p>
+        
+        <div class="btn-container">
+            <button class="btn" id="yesBtn" onclick="forgiveWifey()">Yes, Maaf Kiya 😘</button>
+            <button class="btn" id="noBtn" onmouseover="moveButton()">No 😡</button>
+        </div>
     </div>
+
+    <script>
+        // Jab wo No par mouse layengi ya touch karengi, toh button bhag jayega
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function forgiveWifey() {
+            alert('Yayyy! Thank you meri jaan! ❤️ I Love You So Much Wifey! Aapka husband hamesha aapko khush rakhega! 👑');
+            // GIF change ho jayega happy wale mein
+            document.querySelector('.gif-container img').src = 'https://media.tenor.com/13_gGZ7Sg4IAAAAM/bubu-dudu-kiss.gif';
+        }
+    </script>
 
 </body>
 </html>
